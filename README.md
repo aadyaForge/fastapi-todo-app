@@ -2,7 +2,7 @@ FastAPI Todo App
 
 A full-stack todo application with secure user authentication. Users register, log in, and manage their own todos. Each user can only see and change their own data.
 
-Live demo: https://fastapi-todo-app.onrender.com (replace with your Render link)
+Live demo: https://fastapi-todo-app-o0dn.onrender.com
 Source code: https://github.com/aadyaForge/fastapi-todo-app
 
 The free Render plan sleeps when idle, so the first load can take about 30 seconds.
@@ -37,12 +37,12 @@ cd fastapi-todo-app
 
 python -m venv venv
 venv\Scripts\activate          # Windows
-# source venv/bin/activate     # Mac / Linux
+
 
 pip install -r requirements.txt
 
 set SECRET_KEY=any-long-random-string      # Windows (cmd)
-# export SECRET_KEY=any-long-random-string # Mac / Linux
+
 
 uvicorn myTODOAPP.main:app --reload
 
