@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Your Todos</span>
+            <span class="badge badge-light" id="todoCount">
+                {{ todos | selectattr('complete') | list | length }} / {{ todos | length }} done
+            </span>
+        </div>
+        <div class="card-body">
+            {% if todos %}
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width:50px">Done</th>
+                        <th scope="col">Task</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col" class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for todo in todos %}
+                <tr class="{{ 'alert-success' if todo.complete else '' }}">
+                    <td>
+                        <input type="checkbox" class="toggle-complete"
+                               data-id="{{ todo.id }}"
+                               data-title="{{ todo.title }}"
+                               data-description="{{ todo.description }}"
+                               data-priority="{{ todo.priority }}"
+                               {% if todo.complete %}checked{% endif %}>
+                    </td>
+                    <td>
+                        <div class="{{ 'strike-through-td' if todo.complete else '' }}"><strong>{{ todo.title }}</strong></div>
+                        <small class="text-muted">{{ todo.description }}</small>
+                    </td>
+                    <td>
+                        <span class="badge badge-{{ 'danger' if todo.priority >= 4 else ('warning' if todo.priority == 3 else 'secondary') }}">
+                            P{{ todo.priority }}
+                        </span>
+                    </td>
+                    <td class="text-right">
+                        <a href="/todos/edit-todo-page/{{ todo.id }}" class="btn btn-info btn-sm">Edit</a>
+                        <button type="button" class="btn btn-danger btn-sm delete-todo" data-id="{{ todo.id }}">Delete</button>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-center text-muted my-4">You have no todos yet. Add your first one!</p>
+            {% endif %}
+            <a href="/todos/add-todo-page" class="btn btn-primary">Add a new todo</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
